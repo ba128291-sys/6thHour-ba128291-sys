@@ -113,10 +113,10 @@ print(orc_roll)
 # the attack automatically misses
 
 laezal_HP = 48 + 17
-print("Laezal's health is", laezal_HP)
+print("Laezal's current health is", laezal_HP)
 
 orc_HP = 15 + 13
-print("Orc's health is", orc_HP)
+print("Orc's current health is", orc_HP)
 
 
 d20 = random.randint(1,20)
@@ -126,14 +126,50 @@ d20 = random.randint(1,20)
 laezal_attack = d20 + 6
 orc_attack = d20 + 5
 
+if hero_roll >= orc_roll:
+    while True:
+        print("Laezal's health is", laezal_HP)
+        print("Laezal attacks")
+        if laezal_attack == 13 or laezal_attack >= 13:
+            print("Laezal hit the orc")
+            orc_HP -= laezal_attack
+        else:
+            print("Laezal missed the orc")
+        print("Orc's health is", orc_HP)
+        print("Orc attacks")
+        if orc_attack == 17 or orc_attack >= 17:
+            print("Orc hit Laezal")
+            laezal_HP -= orc_attack
+        else:
+            print("Orc missed")
+        if laezal_HP <= 0:
+            print("Laezal has died, Orc won")
+        elif orc_HP <= 0:
+            print("Orc has died, Laezal won")
+            break
+else:
+    while True:
+        print("Orc's health is", orc_HP)
+        print("Orc attacks")
+        if orc_attack == 17 or orc_attack >= 17:
+            print("Orc hit Laezal")
+            laezal_HP -= orc_attack
+        else:
+            print("Orc missed Laezal")
+        print("Laezal's health is", laezal_HP)
+        print("Laezal attacks")
+        if laezal_attack == 13 or laezal_attack >= 13:
+            print("Laezal hit the orc")
+            orc_HP -= laezal_attack
+        else:
+            print("Laezal missed the orc")
+        if laezal_HP <= 0:
+            print("Laezal has died, Orc won")
+        elif orc_HP <= 0:
+            print("Orc has died, Laezal won")
+            break
 
 
-
-
-
-
-
-time.sleep(1)
 
 
 
